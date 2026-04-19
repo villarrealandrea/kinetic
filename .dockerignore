@@ -1,0 +1,8 @@
+target/classes
+target/generated-sources
+target/maven-status
+.git
+.idea
+data
+test-data
+*.iml

@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Document Processing System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "processId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Start process",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source_folder\": \"./test-data\",\n  \"batch_size\": 5\n}"
+        },
+        "url": "{{baseUrl}}/process/start"
+      }
+    },
+    {
+      "name": "List processes",
+      "request": { "method": "GET", "url": "{{baseUrl}}/process/list" }
+    },
+    {
+      "name": "Status",
+      "request": { "method": "GET", "url": "{{baseUrl}}/process/status/{{processId}}" }
+    },
+    {
+      "name": "Results",
+      "request": { "method": "GET", "url": "{{baseUrl}}/process/results/{{processId}}" }
+    },
+    {
+      "name": "Activity logs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/process/logs/{{processId}}" }
+    },
+    {
+      "name": "Pause",
+      "request": { "method": "POST", "url": "{{baseUrl}}/process/pause/{{processId}}" }
+    },
+    {
+      "name": "Resume",
+      "request": { "method": "POST", "url": "{{baseUrl}}/process/resume/{{processId}}" }
+    },
+    {
+      "name": "Stop",
+      "request": { "method": "POST", "url": "{{baseUrl}}/process/stop/{{processId}}" }
+    }
+  ]
+}
